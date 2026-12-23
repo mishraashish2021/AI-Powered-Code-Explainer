@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+
+/backend/vendor/
+/backend/storage/logs/*
+/backend/bootstrap/cache/*
+/backend/.phpunit.cache/
+
+/frontend/node_modules/
+/frontend/dist/
+
+.DS_Store
+.idea/
+.vscode/
+*.log
