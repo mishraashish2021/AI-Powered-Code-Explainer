@@ -136,6 +136,27 @@ function DiffViewer({ original, optimized }) {
   );
 }
 
+function detectLikelyLanguage(code) {
+  const patterns = [
+    {
+      language: 'python',
+      regex: /^\s*(def\s+\w+\s*\(|class\s+\w+.*:|elif\b|import\s+\w+)|^\s*print\s*\(|^\s*None\b/m
+    },
+    {
+      language: 'php',
+      regex: /<\?php|\$\w+\s*=|->\w+|\becho\s+|\bfunction\s+\w+\s*\([^)]*\)\s*\{/m
+    },
+    {
+      language: 'javascript',
+      regex: /\b(const|let|var)\s+\w+\s*=|console\.log\s*\(|=>|===/m
+    }
+  ];
+
+  const matches = patterns.filter(item => item.regex.test(code));
+
+  return matches.length === 1 ? matches[0].language : null;
+}
+
 export default function App() {
   const [code, setCode] = useState(starter);
   const [language, setLanguage] = useState('php');
@@ -150,19 +171,52 @@ export default function App() {
 
   async function explain() {
     if (!code.trim()) return;
-    setLoading(true); setError('');
+
+    // Check for obvious language mismatches
+    const detectedLanguage = detectLikelyLanguage(code);
+
+    if (detectedLanguage && detectedLanguage !== language) {
+      setError(
+        `Language mismatch! You selected ${language}, but the code appears to be ${detectedLanguage}. Please select the correct language.`
+      );
+      return;
+    }
+
+    setLoading(true);
+    setError('');
+
     try {
       const response = await fetch(`${API}/explanations`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
         body: JSON.stringify({ code, language })
       });
+
       const data = await response.json();
-      if (!response.ok) throw new Error(data.message || 'Unable to explain this code.');
-      const item = { id: data.id, language, code, result: data, created_at: new Date().toISOString() };
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Unable to explain this code.');
+      }
+
+      const item = {
+        id: data.id,
+        language,
+        code,
+        result: data,
+        created_at: new Date().toISOString()
+      };
+
       setItems(current => [item, ...current]);
       setActive(item);
-    } catch (e) { setError(e.message || 'Something went wrong.'); }
-    finally { setLoading(false); }
+
+    } catch (e) {
+      setError(e.message || 'Something went wrong.');
+    } finally {
+      setLoading(false);
+    }
   }
 
   const result = active?.result;
