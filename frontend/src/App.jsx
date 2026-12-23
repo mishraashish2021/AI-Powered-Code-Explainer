@@ -225,7 +225,12 @@ export default function App() {
       <div className="brand"><span className="brand-icon"><BrainCircuit size={21}/></span><div><b>AI-Powered Code</b><small>Understand code faster</small></div></div>
       <button className="new-btn" onClick={() => { setActive(null); setCode(''); setError(''); }}><span>＋</span> New explanation</button>
       <div className="side-label">RECENT EXPLANATIONS</div>
-      <div className="history">{items.map(item => <button key={item.id} className={`history-item ${active?.id === item.id ? 'selected' : ''}`} onClick={() => setActive(item)}><Code2 size={15}/><span>{item.language.toUpperCase()} · {item.code.trim().split('\n')[0].slice(0, 28)}</span></button>)}</div>
+      <div className="history">{items.map(item => <button key={item.id} className={`history-item ${active?.id === item.id ? 'selected' : ''}`} onClick={() => {
+        setActive(item);
+        setCode(item.code);
+        setLanguage(item.language);
+        setError('');
+      }}><Code2 size={15}/><span>{item.language.toUpperCase()} · {item.code.trim().split('\n')[0].slice(0, 28)}</span></button>)}</div>
       <div className="sidebar-foot"><span className="status-dot"/> AI engine ready</div>
     </aside>
     <main className="main">
