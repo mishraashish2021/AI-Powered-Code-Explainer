@@ -197,3 +197,25 @@ This project currently uses the Groq API through Laravel's HTTP client. The mode
 ## Disclaimer
 
 AI-generated explanations, complexity estimates, and optimization suggestions may not always be accurate. Always review and test generated code before using it in a production environment.
+
+## Application Screenshots
+
+### 1. Application Dashboard
+The main interface where users select a programming language and submit source code.
+
+![Application Dashboard](screenshots/dashboard.png)
+
+### 2. AI Code Explanation
+Displays the AI-generated explanation and identifies important code components.
+
+![AI Code Explanation](screenshots/explanation.png)
+
+### 3. Complexity Analysis
+Shows estimated time complexity, space complexity, and potential issues.
+
+![Complexity Analysis](screenshots/complexity-analysis.png)
+
+### 4. Code Optimization and Diff Comparison
+Compares the original source code with the AI-suggested optimized version.
+
+![Code Diff Comparison](screenshots/code-diff.png)
